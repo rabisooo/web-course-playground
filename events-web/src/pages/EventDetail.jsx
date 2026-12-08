@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router";
+import { useParams, useNavigate, Link } from "react-router";
 import { getEvent, deleteEvent } from "../services/api.js";
 
 export default function EventDetail() {
@@ -24,6 +24,7 @@ export default function EventDetail() {
     <div>
       <h2>{event.title}</h2>
       <p>{event.date.slice(0, 10)}</p>
+      <Link to={"/events/" + id + "/edit"}>Edit</Link>{" "}
       <button onClick={handleDelete}>Delete</button>
     </div>
   );
